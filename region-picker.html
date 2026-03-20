@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" class="region-picker-html">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Inline first so there is no white/opaque flash before the bundled CSS loads -->
+    <style>
+      html.region-picker-html,
+      body.region-picker-body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: transparent !important;
+        -webkit-app-region: no-drag;
+      }
+      #root {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        background: transparent !important;
+      }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: http:;"
+    />
+    <title>Select region</title>
+  </head>
+  <body class="region-picker-body">
+    <div id="root"></div>
+    <script type="module" src="./renderer/src/region-picker-main.tsx"></script>
+  </body>
+</html>

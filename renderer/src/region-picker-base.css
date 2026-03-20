@@ -1,0 +1,47 @@
+/**
+ * Region picker must NOT import the main app index.css — that applies Tailwind
+ * `body { @apply bg-background }` which is opaque and hides the transparent
+ * Electron window (desktop won’t show through).
+ */
+html.region-picker-html {
+  margin: 0;
+  padding: 0;
+  /* vw/vh track the window’s layout viewport (helps when % height collapses on Electron/Win) */
+  width: 100vw;
+  height: 100vh;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  -webkit-app-region: no-drag;
+}
+
+body.region-picker-body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: hidden;
+  background: transparent !important;
+  color: #e4e4e7;
+  -webkit-app-region: no-drag;
+}
+
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  position: relative;
+  background: transparent !important;
+}

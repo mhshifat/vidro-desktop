@@ -1,0 +1,120 @@
+/* html/body sizing lives in region-picker-base.css (transparent, no Tailwind body bg). */
+
+.region-picker-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+/* Dim only — real pixels so the window stays clickable; desktop shows through the transparent window behind this layer */
+.region-picker-root--fulldim {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.region-picker-strip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.region-picker-hole-hit {
+  position: absolute;
+  z-index: 2;
+  pointer-events: auto;
+  /* Subtle opacity so the compositor keeps a real surface (avoids click-through in the hole). */
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.region-picker-hole-border {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 2px;
+}
+
+.region-picker-toolbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(20, 20, 24, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  z-index: 20;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.region-picker-toolbar button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.region-picker-btn-primary {
+  background: #e11d48;
+  color: #fff;
+}
+
+.region-picker-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.region-picker-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.region-picker-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+}
+
+.region-picker-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.region-picker-hint {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(20, 20, 24, 0.92);
+  color: #e4e4e7;
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 20;
+  pointer-events: none;
+  max-width: min(520px, 92vw);
+  text-align: center;
+}
+
+.region-picker-hint strong {
+  color: #fafafa;
+}
+
+.region-picker-hint-sub {
+  font-weight: 500;
+  color: #a1a1aa;
+}

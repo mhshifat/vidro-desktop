@@ -1,0 +1,117 @@
+/* Frameless circular preview — transparent outside the pill ring */
+html.webcam-preview-html {
+  background: transparent !important;
+}
+
+body.webcam-preview-body {
+  margin: 0;
+  overflow: hidden;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.webcam-preview-root {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: transparent;
+  /* Drag the whole window from the preview (Electron frameless) */
+  -webkit-app-region: drag;
+}
+
+.webcam-preview-minimize {
+  position: absolute;
+  z-index: 4;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(9, 9, 11, 0.92);
+  color: rgba(161, 161, 170, 0.95);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  -webkit-app-region: no-drag;
+}
+
+.webcam-preview-minimize:hover {
+  color: #fff;
+  background: rgba(39, 39, 42, 0.95);
+}
+
+.webcam-preview-minimize-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.webcam-preview-inner {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  flex-shrink: 0;
+}
+
+.webcam-preview-ring {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  background: rgba(9, 9, 11, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  /* Match recording widget red accent */
+  outline: 2px solid rgba(239, 68, 68, 0.35);
+  outline-offset: 2px;
+}
+
+.webcam-preview-video {
+  display: block;
+  width: 136px;
+  height: 136px;
+  object-fit: cover;
+  border-radius: 9999px;
+  vertical-align: middle;
+  background: #18181b;
+  pointer-events: none;
+}
+
+.webcam-preview-fallback {
+  display: flex;
+  width: 136px;
+  height: 136px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(145deg, #27272a, #09090b);
+  color: rgba(161, 161, 170, 0.95);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.webcam-preview-live-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+  pointer-events: none;
+}
